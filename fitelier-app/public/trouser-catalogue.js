@@ -11,7 +11,7 @@ const products=[
 const photo=(p,k)=>base+p.slug+"-"+k+".png";
 const labels={main:"Full trousers",pocket:"Rear pocket detail",waistband:"Waistband construction"};
 const {eu: online, letters, trousers} = window.FitelierSizeSpec;
-const isBrownAaron = p => ['off-white','chocolate-brown'].includes(p.slug);
+const isBrownAaron = p => ['off-white','chocolate-brown','mid-grey'].includes(p.slug);
 function fixedPriceMarkup(product, className) {
   const options = window.FitelierOptions;
   const price = options.fixedPrices[product.slug];
