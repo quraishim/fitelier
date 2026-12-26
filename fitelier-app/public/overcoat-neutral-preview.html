@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C9BDAD">
+  <title>Fitelier — Dress well. Live well.</title>
+  <meta name="description" content="Made-to-order menswear, considered around you. Explore cloth, personalize your suit, and prepare for a personal tailoring consultation.">
+  <link rel="icon" type="image/svg+xml" href="/fitelier-monogram.svg">
+  <link rel="stylesheet" href="/founders-home.css"><script src="/founders-home.js" defer></script><link rel="preload" href="/assets/serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/refinement.css"><link rel="stylesheet" href="/atelier.css"><link rel="stylesheet" href="/october-polish.css"><link rel="stylesheet" href="/fitelier-final-touches.css"><link rel="stylesheet" href="/fitelier-november-refinement.css"><link rel="stylesheet" href="/fitelier-founder-details.css"><script src="/catalog.js" defer></script><script src="/garment-options.js" defer></script><script src="/fitelier-size-spec.js" defer></script><script src="/suit-catalogue.js" defer></script><script src="/trouser-catalogue.js?v=mid-grey-brown-aaron" defer></script><script src="/fitelier-shop.js" defer></script><script src="/consultation.js?v=ink-blue-suits" defer></script><script src="/hero-ui.js" defer></script><script src="/waistcoat-catalogue.js" defer></script><script src="/shirt-catalogue.js" defer></script><link rel="stylesheet" href="/outerwear-catalogue.css"><script src="/outerwear-catalogue.js" defer></script><script src="/app.js" defer></script>
+<link rel="stylesheet" href="/fitelier-requested-tweaks.css">
+<link rel="stylesheet" href="/fitelier-cloth-update.css"><link rel="stylesheet" href="/fitelier-menu-icon-polish.css"><link rel="stylesheet" href="/fitelier-portrait-blending.css"><link rel="stylesheet" href="/fitelier-page-spacing-and-checkboxes.css"><style id="fitelier-mobile-no-arrows">
+@media (max-width: 1024px), (pointer: coarse) {
+  .header-cta [aria-hidden="true"],
+  .menu-catalogues-link [aria-hidden="true"],
+  .hero-sub-actions [aria-hidden="true"],
+  .text-link [aria-hidden="true"],
+  .card-title [aria-hidden="true"],
+  .button [aria-hidden="true"] { display: none !important; }
+}
+</style>
+<link rel="stylesheet" href="/suit-catalogue.css">
+<link rel="stylesheet" href="/jacket-catalogue.css"><link rel="stylesheet" href="/trouser-catalogue.css"><link rel="stylesheet" href="/fitelier-shop.css">
+<link rel="stylesheet" href="/fabric-library.css">
+<link rel="stylesheet" href="/waistcoat-catalogue.css">
+<link rel="stylesheet" href="/fitelier-mobile-catalogues.css?v=navy-suits">
+<style>
+/* Isolated colour study: original photos and product layout. */
+body:has(.outerwear-product-page),body:has(.outerwear-product-page) #main{background:#f4f3f1}
+.outerwear-product-page{background:#f4f3f1}
+.outerwear-product-page .suit-facts>div,.outerwear-product-page .outerwear-details{border-color:#d8d4ce}
+</style>
+<script>if(!location.hash)location.replace(location.pathname+'#/outerwear/brown-cashmere-overcoat');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">Menu <span class="menu-icon" aria-hidden="true"></span></button><a href="#/" class="wordmark" aria-label="Fitelier home">FITELIER</a><a class="header-cta" href="#/consultation">Let’s meet <span aria-hidden="true">↗</span></a><a class="portal-link" href="#/bag" aria-label="Shopping bag"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l2 11H3L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M3 13h18"/></svg><span class="fitelier-bag-count" hidden aria-hidden="true">0</span></a></header>
+<div id="fitelier-menu-backdrop" hidden aria-hidden="true"></div><nav id="mobile-menu" aria-label="Main navigation" hidden><a class="menu-heading menu-catalogues-link" href="#/collection" aria-label="View all catalogues">CATALOGUES <span aria-hidden="true">↗</span></a><a href="#/catalogue/suits">Suits</a><a href="#/catalogue/jackets">Jackets</a><a href="#/catalogue/trousers">Trousers</a><a href="#/catalogue/waistcoats">Waistcoats</a><a href="#/catalogue/shirts">Shirts</a><a href="#/catalogue/outerwear">Outerwear</a><div class="menu-divider"></div><a href="#/approach">Our Approach</a><a href="#/about">About Fitelier</a><a href="#/consultation">Book a consultation</a><a href="#/fabrics">Fabric Library</a></nav>
+<main id="main" tabindex="-1">
+<div id="hero-root"><section class="hero-v3"><div class="hero-v3-side"><div class="hero-side-copy"><h1>Made for the way you live.</h1><div class="hero-sub-actions"><a href="#/collection">Wear it your way <span aria-hidden="true">↗</span></a><a href="#/consultation">Book a consultation <span aria-hidden="true">↗</span></a></div></div></div><div class="hero-v3-photo"><img src="/assets/fitelier-tailoring-placeholder.webp" alt="Charcoal wool jacket and fabric swatches on a walnut worktable"></div></section></div>
+</main>
+<footer id="footer"></footer><dialog id="modal" aria-labelledby="modal-title"></dialog><div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+<script>
+/* Keep mobile navigation and calls to action typographically clean. */
+(() => {
+  const touchLayout = window.matchMedia('(max-width: 1024px), (pointer: coarse)');
+  const arrows = /[↗↖↘↙→←↑↓]/g;
+  const originals = new Map();
+  let queued = false;
+  const observer = new MutationObserver(schedule);
+  function update() {
+    observer.disconnect();
+    if (touchLayout.matches) {
+      for (const node of originals.keys()) if (!node.isConnected) originals.delete(node);
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.parentElement || node.parentElement.closest('script,style,.product-gallery-arrow')) continue;
+        if (!arrows.test(node.nodeValue)) { arrows.lastIndex = 0; continue; }
+        arrows.lastIndex = 0;
+        if (!originals.has(node)) originals.set(node, node.nodeValue);
+        const parent = node.parentElement;
+        if (parent.matches('[data-month="-1"]')) node.nodeValue = '‹';
+        else if (parent.matches('[data-month="1"]')) node.nodeValue = '›';
+        else node.nodeValue = node.nodeValue.replace(arrows, '').replace(/\s+$/, '');
+      }
+    } else {
+      for (const [node, value] of originals) if (node.isConnected) node.nodeValue = value;
+      originals.clear();
+    }
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    queueMicrotask(() => { queued = false; update(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', update, { once: true });
+  else update();
+  touchLayout.addEventListener('change', schedule);
+})();
+</script>
+<script id="fitelier-consultation-route-recovery">
+/* Recover the consultation route if the main application did not initialize. */
+(() => {
+  function recover() {
+    if (location.hash.split('?')[0] !== '#/consultation') return;
+    const main = document.getElementById('main');
+    if (!main || !main.querySelector('#hero-root') || !window.FitelierBooking) return;
+    main.innerHTML = window.FitelierBooking.html();
+    window.FitelierBooking.bind();
+    document.title = 'Consultation — Fitelier';
+    window.scrollTo(0, 0);
+  }
+  addEventListener('DOMContentLoaded', recover);
+  addEventListener('hashchange', () => queueMicrotask(recover));
+})();
+</script>
+<script id="fitelier-about-name-motion">
+(() => {
+  const clamp = n => Math.max(0, Math.min(1, n));
+  const ease = n => n*n*(3-2*n);
+  let pending = false;
+  function update() {
+    pending = false;
+    const track = document.getElementById('about-name-track');
+    if (!track) return;
+    const f = track.querySelector('.about-name-f');
+    const i = track.querySelector('.about-name-i');
+    const dot = track.querySelector('.about-name-i-dot');
+    const stem = track.querySelector('.about-name-i-stem');
+    const finalA = track.querySelector('.about-name-final-a');
+    const rest = track.querySelector('.about-name-rest');
+    const assembly = track.querySelector('.about-name-fi');
+    if (!f || !i || !dot || !stem || !finalA || !rest || !assembly) return;
+    const rect = track.getBoundingClientRect();
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const p = reduced ? 1 : clamp(-rect.top / Math.max(1, rect.height - innerHeight));
+    // Keep the authentic glyphs legible while they approach the A.
+    // Resolve to the precise font-outline A before the forms collide.
+    const t = ease(clamp((p - .13) / .57));
+    const settle = ease(clamp((p - .53) / .19));
+    const tint = ease(clamp((p - .10) / .14));
+    const bronze = '#9a7450', ink = '#463a2f';
+    const fX = 127, iX = 170.774;
+    f.setAttribute('transform', 'translate(' + (fX+7*t) + ' 113) scale(.086) rotate(' + (12*t) + ' 210 -290)');
+    i.setAttribute('transform', 'translate(' + (iX-9*t) + ' 113) scale(.086)');
+    stem.setAttribute('transform', 'rotate(' + (-13*t) + ' 140 -200)');
+    dot.setAttribute('transform', 'translate(' + (-42*t) + ' ' + (95*t) + ')');
+    dot.style.opacity = String(1-ease(clamp((t-.5)/.5)));
+    assembly.style.opacity = String(1-settle);
+    finalA.style.opacity = String(settle);
+    assembly.style.fill = tint > .02 ? bronze : ink;
+    finalA.style.fill = bronze;
+    // Keep the entire finished word on a single baseline and make room
+    // for the wider A glyph. Never squeeze or overlap 'telier'.
+    rest.setAttribute('x', String(194.252 + 5.8*ease(clamp((p-.49)/.23))));
+    track.setAttribute('data-complete', p >= .995 ? 'true' : 'false');
+  }
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(update);
+  }
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule, { passive: true });
+  addEventListener('hashchange', () => { schedule(); requestAnimationFrame(schedule); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule, { once: true });
+  else schedule();
+})();
+</script>
+</body></html>
+
+
