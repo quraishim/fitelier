@@ -1,0 +1,44 @@
+(function () {
+  'use strict';
+  const slug = 'brown-cashmere-overcoat';
+  const name = 'Brown Cashmere Overcoat';
+  const base = '/assets/outerwear/';
+  const photos = [
+    ['front.webp', 'Brown cashmere overcoat, front view'],
+    ['open-front.webp', 'Open front showing the double-breasted cut'],
+    ['back.webp', 'Back belt and rear silhouette'],
+    ['collar.webp', 'Collar and cashmere texture detail'],
+    ['movement.webp', 'Overcoat drape in movement'],
+    ['fabric.webp', 'Brown Storm System cashmere fabric detail']
+  ];
+  const order = '#/consultation?garment=Outerwear&product=Brown%20Cashmere%20Overcoat';
+  function cataloguePage() {
+    return `<section class="catalogue-store section outerwear-catalogue"><div class="catalogue-store-header"><p class="eyebrow">FITELIER / MADE TO ORDER</p><h1>Outerwear</h1><p>The finishing layer.</p></div><div class="outerwear-products"><article class="outerwear-card"><a href="#/outerwear/${slug}"><div class="outerwear-card-photo"><img src="${base}front.webp" alt="${photos[0][1]}" width="1365" height="2048" decoding="async"></div><h2>${name}</h2><p>Loro Piana · 100% Cashmere</p><p class="suit-card-price">$1,495 CAD</p></a></article></div><a class="text-link catalogue-back" href="#/collection">← All collections</a></section>`;
+  }
+  function productPage(value) {
+    if (value !== slug) return '<section class="section"><h1>Overcoat not found.</h1><a class="text-link" href="#/catalogue/outerwear">Back to outerwear</a></section>';
+    return `<section class="section outerwear-product-page"><nav class="suit-breadcrumb" aria-label="Breadcrumb"><a href="#/collection">Collections</a> / <a href="#/catalogue/outerwear">Outerwear</a> / ${name}</nav><div class="outerwear-product-layout"><div class="outerwear-gallery"><div class="outerwear-gallery-stage" tabindex="0" role="group" aria-label="Product photographs; use left and right arrow keys"><img src="${base}${photos[0][0]}" alt="${photos[0][1]}" width="1365" height="2048" data-overcoat-stage><button type="button" class="outerwear-prev" aria-label="Previous photograph">←</button><button type="button" class="outerwear-next" aria-label="Next photograph">→</button></div><div class="outerwear-thumbnails" role="group" aria-label="Choose photograph">${photos.map((photo, i) => `<button type="button" data-overcoat-photo="${i}" aria-label="${photo[1]}" aria-pressed="${i === 0}"><img src="${base}${photo[0]}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></div><div class="outerwear-product-details"><p class="eyebrow">LORO PIANA / STORM SYSTEM</p><h1>${name}</h1><p class="suit-product-price">$1,495 CAD</p><p class="suit-product-intro">A long, double-breasted overcoat in brown cashmere from Loro Piana’s Storm System collection. A velvet collar adds depth to the soft cloth, while a back belt gives the silhouette definition. The deconstructed interior keeps the feel relaxed.</p><dl class="suit-facts"><div><dt>Mill</dt><dd>Loro Piana</dd></div><div><dt>Cloth collection</dt><dd>Storm System</dd></div><div><dt>Composition</dt><dd>100% cashmere</dd></div><div><dt>Colour</dt><dd>Brown</dd></div></dl><details class="outerwear-details" open><summary>Design &amp; construction</summary><ul><li>Double-breasted closure</li><li>Velvet collar</li><li>Back belt</li><li>Deconstructed interior</li></ul></details><a class="button" href="${order}">Order with an advisor <span aria-hidden="true">↗</span></a><p class="fineprint">Made to order. We’ll confirm your size and fit during your consultation.</p><a class="text-link" href="#/catalogue/outerwear">← Back to outerwear</a></div></div></section>`;
+  }
+  function bind() {
+    const gallery = document.querySelector('.outerwear-gallery');
+    if (!gallery) return;
+    let current = 0;
+    const stage = gallery.querySelector('[data-overcoat-stage]');
+    const buttons = [...gallery.querySelectorAll('[data-overcoat-photo]')];
+    function show(index) {
+      current = (index + photos.length) % photos.length;
+      stage.src = base + photos[current][0];
+      stage.alt = photos[current][1];
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+    }
+    buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
+    gallery.querySelector('.outerwear-prev').addEventListener('click', () => show(current - 1));
+    gallery.querySelector('.outerwear-next').addEventListener('click', () => show(current + 1));
+    gallery.querySelector('.outerwear-gallery-stage').addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show(current + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+  }
+  window.FitelierOuterwear = {cataloguePage, productPage, bind};
+})();
