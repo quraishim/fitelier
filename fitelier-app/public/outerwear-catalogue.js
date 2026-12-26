@@ -9,7 +9,7 @@
     ['back.webp', 'Back belt and rear silhouette'],
     ['collar.webp', 'Collar and cashmere texture detail'],
     ['movement.webp', 'Overcoat drape in movement'],
-    ['fabric.webp', 'Brown Storm System cashmere fabric detail']
+    ['fabric-detail.webp', 'Brown Storm System cashmere fabric detail']
   ];
   const order = '#/consultation?garment=Outerwear&product=Brown%20Cashmere%20Overcoat';
   function cataloguePage() {
