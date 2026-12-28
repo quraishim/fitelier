@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   const base = "/assets/suit-products/";
+  const yvesPics=[["main","Full-length front view"],["model","Three-quarter model view"],["pleats","Trouser pleats and waistband"],["adjuster","Trouser side adjuster detail"],["fabric","VBC cloth detail"]];
   const products = [
     {slug:"yves-double-breasted",name:"Yves Double-Breasted",season:"By cloth",cut:true},
     {slug:"charcoal-wool",name:"Charcoal Wool Suit",season:"Four Seasons",ref:"227704",weight:"260–270 g/m",composition:"100% Wool",description:"A versatile charcoal worsted wool, intended for year-round wear."},
@@ -12,9 +13,9 @@
   ];
   const {eu: sizes, letters, jacket, trousers} = window.FitelierSizeSpec;
   function esc(v){return String(v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-  function image(p,kind){if(p.cut)return "/assets/yves/"+({main:"model-cutout",fabric:"pleats",lapel:"side-adjuster"}[kind])+".webp";return base+p.slug+"-"+(kind==="lapel"?"lapel-clean.svg":kind+".webp");}
+  function image(p,kind){if(p.cut)return "/assets/yves/"+({main:"front-cutout",model:"model-cutout",fabric:"fabric-detail",pleats:"pleats",adjuster:"side-adjuster",lapel:"model-cutout"}[kind])+".webp";return base+p.slug+"-"+(kind==="lapel"?"lapel-clean.svg":kind+".webp");}
   function card(p){
-    if(p.cut)return '<article class="suit-card" data-season="By cloth"><a class="suit-card-link" href="#/suit/yves-double-breasted"><div class="suit-card-visual" data-view="main"><img class="suit-card-photo suit-card-photo--main" data-photo-view="main" src="/assets/yves/model-cutout.webp" alt="Yves Double-Breasted suit, three-quarter model view" loading="eager" decoding="async"></div><div class="suit-card-copy"><h3>Yves Double-Breasted</h3><p>Vitale Barberis Canonico cloths</p><p class="suit-card-price">Explore the cut ↗</p></div></a></article>';
+    if(p.cut)return '<article class="suit-card" data-cut="yves" data-season="By cloth"><a class="suit-card-link" href="#/suit/yves-double-breasted" aria-label="Explore Yves Double-Breasted"><div class="suit-card-visual" data-suit-hover data-view="main"><img class="suit-card-photo suit-card-photo--main" data-photo-view="main" src="'+image(p,"main")+'" alt="Yves Double-Breasted suit, full-length front view" loading="eager" decoding="async"><img class="suit-card-photo suit-card-photo--fabric" data-photo-view="fabric" src="'+image(p,"fabric")+'" alt="" aria-hidden="true" loading="eager" decoding="async"><img class="suit-card-photo suit-card-photo--lapel" data-photo-view="lapel" src="'+image(p,"lapel")+'" alt="" aria-hidden="true" loading="eager" decoding="async"><span class="suit-hover-region" data-hover-region="fabric" aria-hidden="true"></span><span class="suit-hover-region" data-hover-region="lapel" aria-hidden="true"></span></div><div class="suit-card-copy"><h3>Yves Double-Breasted</h3><p>Vitale Barberis Canonico cloths</p><p class="suit-card-price">Explore the cut ↗</p></div></a></article>';
     return '<article class="suit-card" data-season="'+esc(p.season)+'">'
       +'<a class="suit-card-link" href="#/suit/'+p.slug+'" aria-label="Explore '+esc(p.name)+'">'
       +'<div class="suit-card-visual" data-suit-hover data-view="main">'
@@ -61,9 +62,9 @@
   }
 
   function yvesPage(p){
-    const pics=[["main","Three-quarter model view"],["fabric","Trouser pleats and waistband"],["lapel","Trouser side adjuster detail"]];
+    const pics=yvesPics;
     return '<section class="section suit-product-page yves-product-page"><nav class="suit-breadcrumb" aria-label="Breadcrumb"><a href="#/collection">Collections</a> / <a href="#/catalogue/suits">Suits</a> / Yves Double-Breasted</nav>'
-      +'<div class="suit-product-layout"><div class="suit-gallery" aria-label="Product photographs"><div class="suit-gallery-stage" tabindex="0" aria-label="Use left and right arrow keys to explore images"><img src="'+image(p,"main")+'" alt="Yves Double-Breasted: three-quarter model view" data-suit-gallery-stage></div><div class="suit-gallery-thumbnails" role="group" aria-label="Choose photograph">'
+      +'<div class="suit-product-layout"><div class="suit-gallery" aria-label="Product photographs"><div class="suit-gallery-stage" tabindex="0" aria-label="Use left and right arrow keys to explore images"><img src="'+image(p,"main")+'" alt="Yves Double-Breasted: full-length front view" data-suit-gallery-stage></div><div class="suit-gallery-thumbnails" role="group" aria-label="Choose photograph">'
       +pics.map(function(pic,i){return '<button type="button" data-suit-photo="'+i+'" aria-label="'+pic[1]+'" aria-pressed="'+(i===0)+'" class="'+(i===0?'is-active':'')+'"><img src="'+image(p,pic[0])+'" alt=""></button>';}).join('')
       +'</div></div><div class="suit-product-details"><p class="eyebrow">THE CUT / MADE TO ORDER</p><h1>Yves Double-Breasted</h1><p class="suit-product-intro">An elongated double-breasted silhouette with broad peak lapels and pleated trousers. Defined tailoring, worn with ease.</p>'
       +'<details class="yves-details" open><summary>The silhouette</summary><ul><li>Double-breasted jacket</li><li>Broad peak lapels</li><li>Elongated jacket proportions</li><li>Pleated trousers with side adjusters</li></ul></details>'
@@ -126,13 +127,13 @@
       if(p){
         const stage=gallery.querySelector("[data-suit-gallery-stage]");
         const thumbs=Array.from(gallery.querySelectorAll("[data-suit-photo]"));
-        const types=["main","fabric","lapel"];
+        const types=p.cut?yvesPics.map(function(pic){return pic[0];}):["main","fabric","lapel"];
         let active=0;
         function show(i){
           active=(i+types.length)%types.length;
           stage.classList.toggle("is-detail",types[active]!=="main");
           stage.src=image(p,types[active]);
-          stage.alt=p.name+": "+(p.cut?["three-quarter model view","trouser pleats and waistband","trouser side adjuster detail"]:["full suit view","fabric close-up","lapel stitching detail"])[active];
+          stage.alt=p.name+": "+(p.cut?yvesPics.map(function(pic){return pic[1];}):["full suit view","fabric close-up","lapel stitching detail"])[active];
           thumbs.forEach(function(b,j){b.classList.toggle("is-active",active===j);b.setAttribute("aria-pressed",String(active===j));});
         }
         thumbs.forEach(function(b,i){b.addEventListener("click",function(){show(i);});});

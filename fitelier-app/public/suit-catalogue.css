@@ -117,3 +117,10 @@
 html body #main img[src$="/yves/model-cutout.webp"]{mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;opacity:1!important;background:transparent!important}
 html body #main .yves-product-page .suit-gallery-stage{background:transparent!important}
 html body #main .suit-card-visual:has(img[src$="/yves/model-cutout.webp"]){background:transparent!important}
+
+/* Yves uses original, alpha-masked model photos and a supplied cloth detail. */
+html body #main .yves-product-page img,html body #main .suit-card[data-cut="yves"] img{mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;opacity:1!important;background:transparent!important}
+html body #main .suit-card[data-cut="yves"] .suit-card-visual{background:transparent!important}
+.suit-card[data-cut="yves"] [data-photo-view="fabric"]{object-fit:cover}
+.yves-product-page .suit-gallery-thumbnails{grid-template-columns:repeat(5,minmax(0,1fr))}
+.yves-product-page .suit-gallery-stage:has(img[src$="/yves/fabric-detail.webp"]){aspect-ratio:1000/1258}
