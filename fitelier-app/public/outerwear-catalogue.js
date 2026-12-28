@@ -12,7 +12,7 @@
     ['fabric-detail.webp', 'Brown Storm System cashmere fabric detail']
   ];
   const order = '#/consultation?garment=Outerwear&product=Brown%20Cashmere%20Overcoat';
-  const lamb = {"slug":"lambskin-shirt-jacket","name":"Lambskin Shirt Jacket","base":"/assets/outerwear/lambskin-shirt-jacket/","photos":[["front.webp","Lambskin Shirt Jacket, full-length front view"],["back.webp","Lambskin Shirt Jacket, rear view with flared collar and embroidered F"],["detail.webp","Lambskin leather, collar and zip detail"],["seated.webp","Lambskin Shirt Jacket, seated view"]]};
+  const lamb = {"slug":"lambskin-shirt-jacket","name":"Lambskin Shirt Jacket","base":"/assets/outerwear/lambskin-shirt-jacket/","photos":[["front.webp","Lambskin Shirt Jacket, full-length front view"],["back-transparent.webp","Lambskin Shirt Jacket, rear view with flared collar and embroidered F"],["detail.webp","Lambskin leather, collar and zip detail"],["seated.webp","Lambskin Shirt Jacket, seated view"]]};
   function lambPage() {
     const {slug, name, base, photos} = lamb;
     const order = '#/consultation?garment=Outerwear&product=Lambskin%20Shirt%20Jacket';
