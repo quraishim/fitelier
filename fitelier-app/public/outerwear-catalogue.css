@@ -7,3 +7,6 @@
 /* Alpha cutouts use the page surface, preserving original subject colours. */
 .outerwear-card-photo,.outerwear-gallery-stage,.outerwear-thumbnails button{background:transparent!important}
 html body #main .outerwear-gallery img,html body #main .outerwear-card-photo img{mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;opacity:1!important;background:transparent!important}
+
+/* Align the lambskin model’s visible height and baseline with the overcoat preview. */
+.outerwear-card-photo img[src$="/lambskin-shirt-jacket/front-cutout.svg"]{transform:translateY(-4.4%) scale(1.033);transform-origin:50% 50%}
