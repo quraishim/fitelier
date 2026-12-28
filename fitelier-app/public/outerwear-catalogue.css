@@ -11,14 +11,20 @@ html body #main .outerwear-gallery img,html body #main .outerwear-card-photo img
 /* Align the lambskin model’s visible height and baseline with the overcoat preview. */
 .outerwear-card-photo img[src$="/lambskin-shirt-jacket/front-cutout.svg"]{transform:translateY(-4.4%) scale(1.033);transform-origin:50% 50%}
 
-/* Keep both catalogue images in the same frame; touch keeps the front view. */
+/* Two pointer regions match the suit catalogue: swatch left, detail right. */
 .outerwear-card-photo{position:relative}
 .outerwear-card-photo img{transition:opacity .25s ease}
 html body #main .outerwear-card-photo img.outerwear-card-hover{position:absolute;inset:0;opacity:0!important;transform:none;pointer-events:none}
+.outerwear-hover-region{display:none;position:absolute;top:0;bottom:0;width:50%;z-index:2}
+.outerwear-hover-region[data-outerwear-region="fabric"]{left:0}
+.outerwear-hover-region[data-outerwear-region="detail"]{right:0}
 @media(hover:hover) and (pointer:fine){
- html body #main .outerwear-card a:hover .outerwear-card-primary{opacity:0!important}
- html body #main .outerwear-card a:hover .outerwear-card-hover{opacity:1!important}
+ .outerwear-hover-region{display:block}
+ html body #main .outerwear-card-photo[data-outerwear-view="fabric"] .outerwear-card-primary,
+ html body #main .outerwear-card-photo[data-outerwear-view="detail"] .outerwear-card-primary{opacity:0!important}
+ html body #main .outerwear-card-photo[data-outerwear-view="fabric"] .outerwear-card-fabric,
+ html body #main .outerwear-card-photo[data-outerwear-view="detail"] .outerwear-card-detail{opacity:1!important}
 }
 html body #main .outerwear-card a:focus-visible .outerwear-card-primary{opacity:0!important}
-html body #main .outerwear-card a:focus-visible .outerwear-card-hover{opacity:1!important}
+html body #main .outerwear-card a:focus-visible .outerwear-card-photo[data-outerwear-view="main"] .outerwear-card-detail{opacity:1!important}
 @media(prefers-reduced-motion:reduce){.outerwear-card-photo img{transition:none}}
