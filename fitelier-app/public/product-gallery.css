@@ -1,0 +1,77 @@
+/* A stable, viewport-sized photo area shared by every product category. */
+html body #main:has(> :is(.suit-product-page,.outerwear-product-page)){
+  padding-top:var(--product-header-height,78px)!important;
+}
+html body #main > :is(.suit-product-page,.outerwear-product-page){
+  padding-top:24px!important;
+}
+html body #main :is(.suit-product-page,.outerwear-product-page) .suit-breadcrumb{
+  margin:0 0 16px!important;
+  font-size:11px;line-height:1.5;
+}
+html body #main :is(.suit-product-layout,.outerwear-product-layout){
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  align-items:start;gap:clamp(28px,5vw,80px);margin-top:0!important;
+}
+html body #main :is(.suit-gallery,.outerwear-gallery){min-width:0;align-self:start}
+html body #main :is(.suit-product-page,.outerwear-product-page) :is(.suit-gallery-stage,.outerwear-gallery-stage){
+  position:relative;isolation:isolate;overflow:hidden;width:100%!important;
+  height:var(--product-stage-height,calc(100svh - 236px))!important;
+  min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+}
+html body #main :is(.suit-product-page,.outerwear-product-page) :is(.suit-gallery-stage,.outerwear-gallery-stage) > img{
+  display:block;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  transform:none!important;cursor:zoom-in;
+}
+html body #main :is(.suit-gallery-thumbnails,.outerwear-thumbnails){
+  display:flex!important;justify-content:center;gap:8px!important;
+  margin-top:10px!important;overflow-x:auto;max-width:100%;padding:2px;
+}
+html body #main :is(.suit-gallery-thumbnails,.outerwear-thumbnails) > button{
+  flex:0 0 48px!important;width:48px!important;height:64px!important;
+  min-width:0;aspect-ratio:auto!important;padding:1px!important;
+}
+html body #main :is(.suit-gallery-thumbnails,.outerwear-thumbnails) img{
+  display:block;width:100%!important;height:100%!important;aspect-ratio:auto!important;
+  object-fit:contain!important;object-position:center!important;transform:none!important;
+}
+html body #main .suit-gallery-thumbnails span{display:none}
+html body #main :is(.suit-product-details,.outerwear-product-details){padding-top:0}
+html body #main .product-photo-enlarge{
+  position:absolute;inset:10px 10px auto auto;z-index:3;
+  display:block;min-height:36px;width:auto;height:auto;
+  padding:8px 12px;border:1px solid #b4a896;border-radius:0;
+  background:#f5f1e9e6;color:#302d29;font:12px/1.4 Quiet,Arial,sans-serif;
+  transform:none;cursor:zoom-in;
+}
+.product-photo-dialog{
+  width:min(1200px,96vw);height:calc(100svh - 32px);max-width:96vw;max-height:none;
+  padding:0;margin:auto;border:1px solid #b4a896;background:#d2c7b8;overflow:hidden;
+}
+.product-photo-dialog::backdrop{background:#191611bb}
+.product-photo-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px;padding:10px 16px}
+.product-photo-toolbar p{margin:0;font-size:12px;line-height:1.35}
+.product-photo-toolbar>div{display:flex;gap:8px;flex-shrink:0}
+.product-photo-toolbar button{min-height:40px;padding:8px 12px;border:1px solid #8b7e6d;background:transparent;color:#302d29;font-size:13px;cursor:pointer}
+.product-photo-viewport{height:calc(100% - 64px);overflow:auto;overscroll-behavior:contain}
+.product-photo-viewport img{display:block;width:100%;height:100%;max-width:none;object-fit:contain}
+.product-photo-dialog[data-zoomed="true"] .product-photo-viewport img{width:200%;height:200%}
+html.product-photo-open{overflow:hidden}
+@media(min-width:801px){
+  html body #main :is(.suit-gallery,.outerwear-gallery){position:sticky;top:calc(var(--product-header-height,78px) + 16px)}
+}
+@media(max-width:800px){
+  html body #main > :is(.suit-product-page,.outerwear-product-page){padding-top:16px!important}
+  html body #main :is(.suit-product-layout,.outerwear-product-layout){display:block!important}
+  html body #main :is(.suit-product-page,.outerwear-product-page) .suit-breadcrumb{margin-bottom:12px!important}
+  html body #main :is(.suit-gallery,.outerwear-gallery){position:static}
+  html body #main :is(.suit-product-page,.outerwear-product-page) :is(.suit-gallery-stage,.outerwear-gallery-stage){height:var(--product-stage-height,min(135vw,calc(100svh - 220px)))!important}
+  html body #main :is(.suit-gallery-thumbnails,.outerwear-thumbnails)>button{flex-basis:42px!important;width:42px!important;height:56px!important}
+  html body #main :is(.suit-product-details,.outerwear-product-details){padding-top:28px}
+  .product-photo-toolbar p{max-width:45%;font-size:11px}
+}
+@media(max-width:700px){
+  html body #main:has(> :is(.suit-product-page,.outerwear-product-page)){padding-top:var(--product-header-height,68px)!important}
+}
