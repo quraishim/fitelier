@@ -124,3 +124,17 @@ html body #main .suit-card[data-cut="yves"] .suit-card-visual{background:transpa
 .suit-card[data-cut="yves"] [data-photo-view="fabric"]{object-fit:cover}
 .yves-product-page .suit-gallery-thumbnails{grid-template-columns:repeat(5,minmax(0,1fr))}
 .yves-product-page .suit-gallery-stage:has(img[src$="/yves/fabric-detail.webp"]){aspect-ratio:1000/1258}
+
+/* Keep the complete Yves model inside the shared catalogue frame. */
+html body #main .suit-catalogue .suit-card[data-cut="yves"] .suit-card-visual > [data-photo-view="main"],
+html body #main .suit-catalogue .suit-card[data-cut="yves"] .suit-card-visual > [data-photo-view="lapel"]{
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:none!important;
+}
+/* Hide the supplied cloth image's narrow white top edge within the hover crop. */
+html body #main .suit-catalogue .suit-card[data-cut="yves"] .suit-card-visual > [data-photo-view="fabric"]{
+  object-fit:cover!important;
+  transform:scale(1.02)!important;
+  transform-origin:center center!important;
+}
