@@ -55,9 +55,11 @@ html body #main .product-photo-enlarge{
 .product-photo-toolbar p{margin:0;font-size:12px;line-height:1.35}
 .product-photo-toolbar>div{display:flex;gap:8px;flex-shrink:0}
 .product-photo-toolbar button{min-height:40px;padding:8px 12px;border:1px solid #8b7e6d;background:transparent;color:#302d29;font-size:13px;cursor:pointer}
-.product-photo-viewport{height:calc(100% - 64px);overflow:auto;overscroll-behavior:contain}
+.product-photo-viewport{height:calc(100% - 64px);overflow:hidden;overscroll-behavior:contain;cursor:zoom-in}
 .product-photo-viewport img{display:block;width:100%;height:100%;max-width:none;object-fit:contain}
-.product-photo-dialog[data-zoomed="true"] .product-photo-viewport img{width:200%;height:200%}
+.product-photo-dialog[data-magnifying="true"] .product-photo-viewport img{transform:scale(2)}
+.product-photo-viewport img{transform:scale(1);will-change:transform}
+@media(hover:none){.product-photo-viewport{cursor:default}}
 html.product-photo-open{overflow:hidden}
 @media(min-width:801px){
   html body #main :is(.suit-gallery,.outerwear-gallery){position:sticky;top:calc(var(--product-header-height,78px) + 16px)}
@@ -75,3 +77,4 @@ html.product-photo-open{overflow:hidden}
 @media(max-width:700px){
   html body #main:has(> :is(.suit-product-page,.outerwear-product-page)){padding-top:var(--product-header-height,68px)!important}
 }
+

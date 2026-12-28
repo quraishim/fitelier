@@ -8,3 +8,6 @@ html body #main .fitelier-jacket-card:has(a[href="#/jacket/shawl-collar-dinner-j
 .fitelier-jacket-card:has(a[href="#/jacket/shawl-collar-dinner-jacket"]) [data-photo-view="fabric"]{object-fit:cover!important}
 
 .dinner-product-page .suit-consult-cta{color:#fff!important;display:flex;justify-content:space-between;max-width:none}
+
+
+html body #main .dinner-product-page .suit-gallery-stage,html body #main .dinner-product-page .suit-gallery-thumbnails img,html body #main .dinner-product-page .suit-gallery-thumbnails button,html body #main .fitelier-jacket-card:has(a[href="#/jacket/shawl-collar-dinner-jacket"]) .suit-card-visual{background:transparent!important}

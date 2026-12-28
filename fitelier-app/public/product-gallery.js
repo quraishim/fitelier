@@ -48,18 +48,28 @@
     const dialog = document.createElement('dialog');
     dialog.className = 'product-photo-dialog';
     dialog.setAttribute('aria-label', 'Enlarged product photograph');
-    dialog.innerHTML = '<div class="product-photo-toolbar"><p></p><div><button type="button" data-photo-zoom aria-pressed="false">Zoom in</button><button type="button" data-photo-close>Close</button></div></div><div class="product-photo-viewport"><img alt=""></div>';
+    dialog.innerHTML = '<div class="product-photo-toolbar"><p></p><div><button type="button" data-photo-close>Close</button></div></div><div class="product-photo-viewport"><img alt=""></div>';
     document.body.append(dialog);
     const largeImage = dialog.querySelector('img');
     const caption = dialog.querySelector('p');
-    const zoom = dialog.querySelector('[data-photo-zoom]');
+    const viewport = dialog.querySelector('.product-photo-viewport');
     function resetZoom() {
-      dialog.dataset.zoomed = 'false';
-      zoom.textContent = 'Zoom in';
-      zoom.setAttribute('aria-pressed', 'false');
-      const viewport = dialog.querySelector('.product-photo-viewport');
-      viewport.scrollTop = viewport.scrollLeft = 0;
+      dialog.dataset.magnifying = 'false';
+      largeImage.style.transformOrigin = '50% 50%';
     }
+    function magnify(event) {
+      if (event.pointerType !== 'mouse' || !largeImage.naturalWidth) { resetZoom(); return; }
+      const bounds = viewport.getBoundingClientRect();
+      const x = event.clientX - bounds.left, y = event.clientY - bounds.top;
+      const fit = Math.min(bounds.width / largeImage.naturalWidth, bounds.height / largeImage.naturalHeight);
+      const w = largeImage.naturalWidth * fit, h = largeImage.naturalHeight * fit;
+      if (x < (bounds.width-w)/2 || x > (bounds.width+w)/2 || y < (bounds.height-h)/2 || y > (bounds.height+h)/2) { resetZoom(); return; }
+      largeImage.style.transformOrigin = `${100*x/bounds.width}% ${100*y/bounds.height}%`;
+      dialog.dataset.magnifying = 'true';
+    }
+    viewport.addEventListener('pointermove', magnify, {signal:listeners.signal});
+    viewport.addEventListener('pointerleave', resetZoom, {signal:listeners.signal});
+    dialog.addEventListener('close', resetZoom, {signal:listeners.signal});
     function syncImage() {
       largeImage.src = image.src;
       largeImage.alt = image.alt;
@@ -75,12 +85,6 @@
     image.addEventListener('click', open, {signal:listeners.signal});
     dialog.querySelector('[data-photo-close]').addEventListener('click', () => dialog.close(), {signal:listeners.signal});
     dialog.addEventListener('close', () => { document.documentElement.classList.remove('product-photo-open'); enlarge.focus({preventScroll:true}); }, {signal:listeners.signal});
-    zoom.addEventListener('click', () => {
-      const zoomed = dialog.dataset.zoomed !== 'true';
-      dialog.dataset.zoomed = String(zoomed);
-      zoom.textContent = zoomed ? 'Fit photo' : 'Zoom in';
-      zoom.setAttribute('aria-pressed', String(zoomed));
-    }, {signal:listeners.signal});
     const photoObserver = new MutationObserver(() => { if (dialog.open) syncImage(); });
     photoObserver.observe(image, {attributes:true,attributeFilter:['src','alt']});
 
@@ -113,3 +117,4 @@
   new MutationObserver(scheduleMount).observe(main, {childList:true});
   scheduleMount();
 })();
+
