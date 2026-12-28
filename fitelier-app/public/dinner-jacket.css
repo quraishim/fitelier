@@ -1,0 +1,8 @@
+/* Supplied photographs retain their original colour and framing. */
+html body #main .dinner-product-page img,
+html body #main .fitelier-jacket-card:has(a[href="#/jacket/shawl-collar-dinner-jacket"]) img{
+  mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;
+}
+.dinner-product-page .dinner-back{display:inline-block;margin-top:24px}
+.dinner-product-page .dinner-swatch-note{font-size:11px;line-height:1.6;margin-top:10px}
+.fitelier-jacket-card:has(a[href="#/jacket/shawl-collar-dinner-jacket"]) [data-photo-view="fabric"]{object-fit:cover!important}
