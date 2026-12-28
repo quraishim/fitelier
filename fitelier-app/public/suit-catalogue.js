@@ -14,7 +14,7 @@
   function esc(v){return String(v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function image(p,kind){if(p.cut)return "/assets/yves/"+({main:"model",fabric:"pleats",lapel:"side-adjuster"}[kind])+".webp";return base+p.slug+"-"+(kind==="lapel"?"lapel-clean.svg":kind+".webp");}
   function card(p){
-    if(p.cut)return '<article class="suit-card" data-season="By cloth"><a class="suit-card-link" href="#/suit/yves-double-breasted"><div class="suit-card-visual" data-view="main"><img class="suit-card-photo suit-card-photo--main" data-photo-view="main" src="/assets/yves/model.webp" alt="Yves Double-Breasted suit, three-quarter model view" loading="eager" decoding="async"></div><div class="suit-card-copy"><h3>Yves Double-Breasted</h3><p>Available in a selection of fabrics</p><p class="suit-card-price">Explore the cut ↗</p></div></a></article>';
+    if(p.cut)return '<article class="suit-card" data-season="By cloth"><a class="suit-card-link" href="#/suit/yves-double-breasted"><div class="suit-card-visual" data-view="main"><img class="suit-card-photo suit-card-photo--main" data-photo-view="main" src="/assets/yves/model.webp" alt="Yves Double-Breasted suit, three-quarter model view" loading="eager" decoding="async"></div><div class="suit-card-copy"><h3>Yves Double-Breasted</h3><p>Vitale Barberis Canonico cloths</p><p class="suit-card-price">Explore the cut ↗</p></div></a></article>';
     return '<article class="suit-card" data-season="'+esc(p.season)+'">'
       +'<a class="suit-card-link" href="#/suit/'+p.slug+'" aria-label="Explore '+esc(p.name)+'">'
       +'<div class="suit-card-visual" data-suit-hover data-view="main">'
@@ -67,8 +67,8 @@
       +pics.map(function(pic,i){return '<button type="button" data-suit-photo="'+i+'" aria-label="'+pic[1]+'" aria-pressed="'+(i===0)+'" class="'+(i===0?'is-active':'')+'"><img src="'+image(p,pic[0])+'" alt=""></button>';}).join('')
       +'</div></div><div class="suit-product-details"><p class="eyebrow">THE CUT / MADE TO ORDER</p><h1>Yves Double-Breasted</h1><p class="suit-product-intro">An elongated double-breasted silhouette with broad peak lapels and pleated trousers. Defined tailoring, worn with ease.</p>'
       +'<details class="yves-details" open><summary>The silhouette</summary><ul><li>Double-breasted jacket</li><li>Broad peak lapels</li><li>Elongated jacket proportions</li><li>Pleated trousers with side adjusters</li></ul></details>'
-      +'<details class="yves-details" open><summary>Choose your cloth</summary><p>Yves is offered as a cut, available in a selection of fabric colours, textures and patterns. Choose your cloth with an advisor to make the silhouette your own.</p><p>Shown here in charcoal. Price and composition depend on your selected cloth.</p></details>'
-      +'<a class="button" href="#/consultation?garment=Suit&amp;product=Yves%20Double-Breasted">Explore fabrics with an advisor <span aria-hidden="true">↗</span></a><p class="fineprint">We’ll confirm your cloth, fit and price during your consultation.</p>'
+      +'<details class="yves-details" open><summary>Choose your cloth</summary><p>Yves is offered exclusively in Vitale Barberis Canonico cloths, with a selection of colours, textures and patterns. Choose your VBC cloth with an advisor to make the silhouette your own.</p><p>Shown here in charcoal. Price and composition depend on your selected cloth.</p></details>'
+      +'<a class="button" href="#/consultation?garment=Suit&amp;cloth=vbc&amp;product=Yves%20Double-Breasted">Explore VBC cloths with an advisor <span aria-hidden="true">↗</span></a><p class="fineprint">We’ll confirm your cloth, fit and price during your consultation.</p>'
       +'<a class="text-link" href="#/catalogue/suits">← Back to suits</a></div></div></section>';
   }
 
