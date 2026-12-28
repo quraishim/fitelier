@@ -10,3 +10,15 @@ html body #main .outerwear-gallery img,html body #main .outerwear-card-photo img
 
 /* Align the lambskin model’s visible height and baseline with the overcoat preview. */
 .outerwear-card-photo img[src$="/lambskin-shirt-jacket/front-cutout.svg"]{transform:translateY(-4.4%) scale(1.033);transform-origin:50% 50%}
+
+/* Keep both catalogue images in the same frame; touch keeps the front view. */
+.outerwear-card-photo{position:relative}
+.outerwear-card-photo img{transition:opacity .25s ease}
+html body #main .outerwear-card-photo img.outerwear-card-hover{position:absolute;inset:0;opacity:0!important;transform:none;pointer-events:none}
+@media(hover:hover) and (pointer:fine){
+ html body #main .outerwear-card a:hover .outerwear-card-primary{opacity:0!important}
+ html body #main .outerwear-card a:hover .outerwear-card-hover{opacity:1!important}
+}
+html body #main .outerwear-card a:focus-visible .outerwear-card-primary{opacity:0!important}
+html body #main .outerwear-card a:focus-visible .outerwear-card-hover{opacity:1!important}
+@media(prefers-reduced-motion:reduce){.outerwear-card-photo img{transition:none}}
