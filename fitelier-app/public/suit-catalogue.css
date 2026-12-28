@@ -113,3 +113,7 @@
 .yves-product-page .suit-gallery-stage img,.yves-product-page .suit-gallery-stage img.is-detail{object-fit:contain!important;transform:none!important}.yves-details{border-top:1px solid #d8d1c8;padding:20px 0}.yves-details summary{cursor:pointer}.yves-details ul{padding-left:20px}.yves-details li{margin:9px 0}.yves-details p{line-height:1.7}.yves-product-page .suit-product-details>.button{display:flex;justify-content:space-between;margin-top:24px;gap:16px}.yves-product-page .suit-product-details>.text-link{display:inline-block;margin-top:20px}
 
 .yves-product-page .suit-gallery-stage{aspect-ratio:2/3}.yves-product-page .suit-gallery-thumbnails img{aspect-ratio:2/3}
+
+html body #main img[src$="/yves/model-cutout.webp"]{mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;opacity:1!important;background:transparent!important}
+html body #main .yves-product-page .suit-gallery-stage{background:transparent!important}
+html body #main .suit-card-visual:has(img[src$="/yves/model-cutout.webp"]){background:transparent!important}

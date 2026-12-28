@@ -12,9 +12,9 @@
   ];
   const {eu: sizes, letters, jacket, trousers} = window.FitelierSizeSpec;
   function esc(v){return String(v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-  function image(p,kind){if(p.cut)return "/assets/yves/"+({main:"model",fabric:"pleats",lapel:"side-adjuster"}[kind])+".webp";return base+p.slug+"-"+(kind==="lapel"?"lapel-clean.svg":kind+".webp");}
+  function image(p,kind){if(p.cut)return "/assets/yves/"+({main:"model-cutout",fabric:"pleats",lapel:"side-adjuster"}[kind])+".webp";return base+p.slug+"-"+(kind==="lapel"?"lapel-clean.svg":kind+".webp");}
   function card(p){
-    if(p.cut)return '<article class="suit-card" data-season="By cloth"><a class="suit-card-link" href="#/suit/yves-double-breasted"><div class="suit-card-visual" data-view="main"><img class="suit-card-photo suit-card-photo--main" data-photo-view="main" src="/assets/yves/model.webp" alt="Yves Double-Breasted suit, three-quarter model view" loading="eager" decoding="async"></div><div class="suit-card-copy"><h3>Yves Double-Breasted</h3><p>Vitale Barberis Canonico cloths</p><p class="suit-card-price">Explore the cut ↗</p></div></a></article>';
+    if(p.cut)return '<article class="suit-card" data-season="By cloth"><a class="suit-card-link" href="#/suit/yves-double-breasted"><div class="suit-card-visual" data-view="main"><img class="suit-card-photo suit-card-photo--main" data-photo-view="main" src="/assets/yves/model-cutout.webp" alt="Yves Double-Breasted suit, three-quarter model view" loading="eager" decoding="async"></div><div class="suit-card-copy"><h3>Yves Double-Breasted</h3><p>Vitale Barberis Canonico cloths</p><p class="suit-card-price">Explore the cut ↗</p></div></a></article>';
     return '<article class="suit-card" data-season="'+esc(p.season)+'">'
       +'<a class="suit-card-link" href="#/suit/'+p.slug+'" aria-label="Explore '+esc(p.name)+'">'
       +'<div class="suit-card-visual" data-suit-hover data-view="main">'

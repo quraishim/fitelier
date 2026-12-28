@@ -3,3 +3,7 @@
 /* Match the fabric detail frame to its native proportions without cropping. */
 .outerwear-gallery-stage:has(>img[src$="/fabric-detail.webp"]){aspect-ratio:1121/1403}
 .outerwear-thumbnails img[src$="/fabric-detail.webp"]{object-fit:cover}
+
+/* Alpha cutouts use the page surface, preserving original subject colours. */
+.outerwear-card-photo,.outerwear-gallery-stage,.outerwear-thumbnails button{background:transparent!important}
+html body #main .outerwear-gallery img,html body #main .outerwear-card-photo img{mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;opacity:1!important;background:transparent!important}

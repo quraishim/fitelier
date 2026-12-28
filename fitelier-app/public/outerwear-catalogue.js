@@ -4,16 +4,16 @@
   const name = 'Brown Cashmere Overcoat';
   const base = '/assets/outerwear/';
   const photos = [
-    ['front.webp', 'Brown cashmere overcoat, front view'],
-    ['open-front.webp', 'Open front showing the double-breasted cut'],
-    ['back.webp', 'Back belt and rear silhouette'],
-    ['collar.webp', 'Collar and cashmere texture detail'],
-    ['movement.webp', 'Overcoat drape in movement'],
+    ['front-cutout.webp', 'Brown cashmere overcoat, front view'],
+    ['open-front-cutout.webp', 'Open front showing the double-breasted cut'],
+    ['back-cutout.webp', 'Back belt and rear silhouette'],
+    ['collar-cutout.webp', 'Collar and cashmere texture detail'],
+    ['movement-cutout.webp', 'Overcoat drape in movement'],
     ['fabric-detail.webp', 'Brown Storm System cashmere fabric detail']
   ];
   const order = '#/consultation?garment=Outerwear&product=Brown%20Cashmere%20Overcoat';
   function cataloguePage() {
-    return `<section class="catalogue-store section outerwear-catalogue"><div class="catalogue-store-header"><p class="eyebrow">FITELIER / MADE TO ORDER</p><h1>Outerwear</h1><p>The finishing layer.</p></div><div class="outerwear-products"><article class="outerwear-card"><a href="#/outerwear/${slug}"><div class="outerwear-card-photo"><img src="${base}front.webp" alt="${photos[0][1]}" width="1365" height="2048" decoding="async"></div><h2>${name}</h2><p>Loro Piana · 100% Cashmere</p><p class="suit-card-price">$1,495 CAD</p></a></article></div><a class="text-link catalogue-back" href="#/collection">← All collections</a></section>`;
+    return `<section class="catalogue-store section outerwear-catalogue"><div class="catalogue-store-header"><p class="eyebrow">FITELIER / MADE TO ORDER</p><h1>Outerwear</h1><p>The finishing layer.</p></div><div class="outerwear-products"><article class="outerwear-card"><a href="#/outerwear/${slug}"><div class="outerwear-card-photo"><img src="${base}front-cutout.webp" alt="${photos[0][1]}" width="1365" height="2048" decoding="async"></div><h2>${name}</h2><p>Loro Piana · 100% Cashmere</p><p class="suit-card-price">$1,495 CAD</p></a></article></div><a class="text-link catalogue-back" href="#/collection">← All collections</a></section>`;
   }
   function productPage(value) {
     if (value !== slug) return '<section class="section"><h1>Overcoat not found.</h1><a class="text-link" href="#/catalogue/outerwear">Back to outerwear</a></section>';
