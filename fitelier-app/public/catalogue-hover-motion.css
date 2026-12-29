@@ -1,0 +1,29 @@
+/* Shared catalogue-only crossfade. Keep all layers renderable so opacity can fade. */
+html body #main :is(.suit-catalogue,.shirt-catalogue,.trouser-catalogue) :is(.suit-card-visual,.fitelier-jacket-visual,.trouser-visual,.shirt-card-photo) > img:is([data-photo-view],[data-shirt-view]){
+  visibility:visible!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  transition:opacity .25s ease!important;
+}
+html body #main :is(.suit-catalogue,.shirt-catalogue,.trouser-catalogue) :is(.suit-card-visual,.fitelier-jacket-visual,.trouser-visual)[data-view="main"] > img[data-photo-view="main"],
+html body #main :is(.suit-catalogue,.shirt-catalogue,.trouser-catalogue) :is(.suit-card-visual,.fitelier-jacket-visual,.trouser-visual)[data-view="full"] > img[data-photo-view="full"],
+html body #main :is(.suit-catalogue,.shirt-catalogue,.trouser-catalogue) :is(.suit-card-visual,.fitelier-jacket-visual,.trouser-visual)[data-view="fabric"] > img[data-photo-view="fabric"],
+html body #main :is(.suit-catalogue,.shirt-catalogue,.trouser-catalogue) :is(.suit-card-visual,.fitelier-jacket-visual,.trouser-visual)[data-view="lapel"] > img[data-photo-view="lapel"],
+html body #main :is(.suit-catalogue,.shirt-catalogue,.trouser-catalogue) :is(.suit-card-visual,.fitelier-jacket-visual,.trouser-visual)[data-view="pocket"] > img[data-photo-view="pocket"],
+html body #main :is(.suit-catalogue,.shirt-catalogue,.trouser-catalogue) :is(.suit-card-visual,.fitelier-jacket-visual,.trouser-visual)[data-view="waistband"] > img[data-photo-view="waistband"]{opacity:1!important}
+html body #main .shirt-catalogue .shirt-card-photo[data-view="front"] > img[data-shirt-view="front"],
+html body #main .shirt-catalogue .shirt-card-photo[data-view="fabric"] > img[data-shirt-view="fabric"],
+html body #main .shirt-catalogue .shirt-card-photo[data-view="collar"] > img[data-shirt-view="collar"]{opacity:1!important}
+html body #main .waistcoat-catalogue .waistcoat-card-visual > img,
+html body #main .outerwear-catalogue .outerwear-card-photo > img{
+  transition:opacity .25s ease!important;
+}
+html body #main .waistcoat-catalogue .waistcoat-card-visual > img:not(.waistcoat-card-back){opacity:1}
+@media(hover:hover){
+  html body #main .waistcoat-catalogue .waistcoat-card a:hover .waistcoat-card-visual > img:not(.waistcoat-card-back){opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #main :is(.suit-catalogue,.shirt-catalogue,.trouser-catalogue) :is(.suit-card-visual,.fitelier-jacket-visual,.trouser-visual,.shirt-card-photo) > img:is([data-photo-view],[data-shirt-view]),
+  html body #main .waistcoat-catalogue .waistcoat-card-visual > img,
+  html body #main .outerwear-catalogue .outerwear-card-photo > img{transition:none!important}
+}
