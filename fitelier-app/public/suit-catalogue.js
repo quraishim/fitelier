@@ -61,11 +61,17 @@
        +sizes.map(function(s){return '<option value="'+s+'">EU '+s+'</option>';}).join('')+'</select></label>';
   }
 
+  function productImage(p,kind){
+    const source=image(p,kind);
+    return source.replace('/yves/model-cutout.webp','/yves/model.webp')
+      .replace('/yves/pleats-cutout.webp','/yves/pleats.webp')
+      .replace('/yves/side-adjuster-cutout.svg','/yves/side-adjuster.webp');
+  }
   function yvesPage(p){
     const pics=yvesPics;
     return '<section class="section suit-product-page yves-product-page"><nav class="suit-breadcrumb" aria-label="Breadcrumb"><a href="#/collection">Collections</a> / <a href="#/catalogue/suits">Suits</a> / Yves Double-Breasted</nav>'
-      +'<div class="suit-product-layout"><div class="suit-gallery" aria-label="Product photographs"><div class="suit-gallery-stage" tabindex="0" aria-label="Use left and right arrow keys to explore images"><img src="'+image(p,"main")+'" alt="Yves Double-Breasted: full-length front view" data-suit-gallery-stage></div><div class="suit-gallery-thumbnails" role="group" aria-label="Choose photograph">'
-      +pics.map(function(pic,i){return '<button type="button" data-suit-photo="'+i+'" aria-label="'+pic[1]+'" aria-pressed="'+(i===0)+'" class="'+(i===0?'is-active':'')+'"><img src="'+image(p,pic[0])+'" alt=""></button>';}).join('')
+      +'<div class="suit-product-layout"><div class="suit-gallery" aria-label="Product photographs"><div class="suit-gallery-stage" tabindex="0" aria-label="Use left and right arrow keys to explore images"><img src="'+productImage(p,"main")+'" alt="Yves Double-Breasted: full-length front view" data-suit-gallery-stage></div><div class="suit-gallery-thumbnails" role="group" aria-label="Choose photograph">'
+      +pics.map(function(pic,i){return '<button type="button" data-suit-photo="'+i+'" aria-label="'+pic[1]+'" aria-pressed="'+(i===0)+'" class="'+(i===0?'is-active':'')+'"><img src="'+productImage(p,pic[0])+'" alt=""></button>';}).join('')
       +'</div></div><div class="suit-product-details"><p class="eyebrow">THE CUT / MADE TO ORDER</p><h1>Yves Double-Breasted</h1><p class="suit-product-intro">An elongated double-breasted silhouette with broad peak lapels and pleated trousers. Defined tailoring, worn with ease.</p>'
       +'<details class="yves-details" open><summary>The silhouette</summary><ul><li>Double-breasted jacket</li><li>Broad peak lapels</li><li>Elongated jacket proportions</li><li>Pleated trousers with side adjusters</li></ul></details>'
       +'<details class="yves-details" open><summary>Choose your cloth</summary><p>Yves is offered exclusively in Vitale Barberis Canonico cloths, with a selection of colours, textures and patterns. Choose your VBC cloth with an advisor to make the silhouette your own.</p><p>Shown here in charcoal. Price and composition depend on your selected cloth.</p></details>'
@@ -80,8 +86,8 @@
     const pics=[["main","Full suit"],["fabric","Fabric close-up"],["lapel","Lapel detail"]];
     return '<section class="section suit-product-page suit-configurator"><nav class="suit-breadcrumb" aria-label="Breadcrumb"><a href="#/collection">Collections</a> / <a href="#/catalogue/suits">Suits</a> / '+esc(p.name)+'</nav>'
       +'<div class="suit-product-layout"><div class="suit-gallery" aria-label="Product photographs">'
-      +'<div class="suit-gallery-stage" tabindex="0" aria-label="Use left and right arrow keys to explore images"><img src="'+image(p,"main")+'" alt="'+esc(p.name)+': full suit view" data-suit-gallery-stage></div>'
-      +'<div class="suit-gallery-thumbnails" role="group" aria-label="Choose photograph">'+pics.map(function(x,i){return '<button type="button" aria-label="'+x[1]+'" data-suit-photo="'+i+'" class="'+(i===0?'is-active':'')+'" aria-pressed="'+(i===0?'true':'false')+'"><img src="'+image(p,x[0])+'" alt=""></button>';}).join('')+'</div></div>'
+      +'<div class="suit-gallery-stage" tabindex="0" aria-label="Use left and right arrow keys to explore images"><img src="'+productImage(p,"main")+'" alt="'+esc(p.name)+': full suit view" data-suit-gallery-stage></div>'
+      +'<div class="suit-gallery-thumbnails" role="group" aria-label="Choose photograph">'+pics.map(function(x,i){return '<button type="button" aria-label="'+x[1]+'" data-suit-photo="'+i+'" class="'+(i===0?'is-active':'')+'" aria-pressed="'+(i===0?'true':'false')+'"><img src="'+productImage(p,x[0])+'" alt=""></button>';}).join('')+'</div></div>'
       +'<div class="suit-product-details"><p class="eyebrow">'+esc(p.season)+' / MADE TO ORDER</p><h1>'+esc(p.name)+'</h1><p class="suit-product-intro">'+esc(p.description)+'</p>'
       +window.FitelierOptions.options("suit",p.weight,p.slug.replace(/-wool$/, ""))
       +'<details class="suit-sizing suit-size-disclosure"><summary>Choose your sizes <span>EU 44–60</span></summary><div class="suit-size-content"><div class="suit-size-separates">'+selectSizes("Jacket","Jacket")+selectSizes("Trousers","Trouser")+'</div><div data-waistcoat-sizing hidden>'+window.FitelierOptions.sizePicker('Waistcoat','data-waistcoat-size')+'</div>'
@@ -132,7 +138,7 @@
         function show(i){
           active=(i+types.length)%types.length;
           stage.classList.toggle("is-detail",types[active]!=="main");
-          stage.src=image(p,types[active]);
+          stage.src=productImage(p,types[active]);
           stage.alt=p.name+": "+(p.cut?yvesPics.map(function(pic){return pic[1];}):["full suit view","fabric close-up","lapel stitching detail"])[active];
           thumbs.forEach(function(b,j){b.classList.toggle("is-active",active===j);b.setAttribute("aria-pressed",String(active===j));});
         }

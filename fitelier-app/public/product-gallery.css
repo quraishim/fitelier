@@ -78,3 +78,16 @@ html.product-photo-open{overflow:hidden}
   html body #main:has(> :is(.suit-product-page,.outerwear-product-page)){padding-top:var(--product-header-height,68px)!important}
 }
 
+
+/* Product galleries use a white photo surface; catalogue cutouts stay on stone. */
+html body #main > :is(.suit-product-page,.outerwear-product-page) :is(.suit-gallery,.outerwear-gallery) :is(.suit-gallery-stage,.outerwear-gallery-stage,.suit-gallery-thumbnails > button,.outerwear-thumbnails > button,img){
+  background:#fff!important;
+}
+html body #main > :is(.suit-product-page,.outerwear-product-page) :is(.suit-gallery,.outerwear-gallery) img{
+  mix-blend-mode:normal!important;
+  mask-image:none!important;
+  -webkit-mask-image:none!important;
+}
+html body .product-photo-dialog,
+html body .product-photo-dialog .product-photo-viewport,
+html body .product-photo-dialog .product-photo-viewport img{background:#fff!important}

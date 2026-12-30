@@ -4,15 +4,15 @@
   const name = 'Brown Cashmere Overcoat';
   const base = '/assets/outerwear/';
   const photos = [
-    ['front-cutout.webp', 'Brown cashmere overcoat, front view'],
-    ['open-front-cutout.webp', 'Open front showing the double-breasted cut'],
-    ['back-cutout.webp', 'Back belt and rear silhouette'],
-    ['collar-cutout.webp', 'Collar and cashmere texture detail'],
-    ['movement-cutout.webp', 'Overcoat drape in movement'],
+    ['front.webp', 'Brown cashmere overcoat, front view'],
+    ['open-front.webp', 'Open front showing the double-breasted cut'],
+    ['back.webp', 'Back belt and rear silhouette'],
+    ['collar.webp', 'Collar and cashmere texture detail'],
+    ['movement.webp', 'Overcoat drape in movement'],
     ['fabric-detail.webp', 'Brown Storm System cashmere fabric detail']
   ];
   const order = '#/consultation?garment=Outerwear&product=Brown%20Cashmere%20Overcoat';
-  const lamb = {"slug":"lambskin-shirt-jacket","name":"Lambskin Shirt Jacket","base":"/assets/outerwear/lambskin-shirt-jacket/","photos":[["front-cutout.svg","Lambskin Shirt Jacket, full-length front view"],["back-transparent.webp","Lambskin Shirt Jacket, rear view with flared collar and embroidered F"],["detail-cutout.svg","Lambskin leather, collar and zip detail"],["seated-cutout.svg","Lambskin Shirt Jacket, seated view"],["leather-swatch.webp","Brown lambskin leather — illustrative material swatch"]]};
+  const lamb = {"slug":"lambskin-shirt-jacket","name":"Lambskin Shirt Jacket","base":"/assets/outerwear/lambskin-shirt-jacket/","photos":[["front.webp","Lambskin Shirt Jacket, full-length front view"],["back.webp","Lambskin Shirt Jacket, rear view with flared collar and embroidered F"],["detail.webp","Lambskin leather, collar and zip detail"],["seated.webp","Lambskin Shirt Jacket, seated view"],["leather-swatch.webp","Brown lambskin leather — illustrative material swatch"]]};
   function lambPage() {
     const {slug, name, base, photos} = lamb;
     const order = '#/consultation?garment=Outerwear&product=Lambskin%20Shirt%20Jacket';
@@ -41,7 +41,7 @@
     const gallery = document.querySelector('.outerwear-gallery');
     if (!gallery) return;
     const isLamb = location.hash.split('?')[0] === '#/outerwear/' + lamb.slug;
-    const photos = isLamb ? lamb.photos : [["front-cutout.webp","Brown cashmere overcoat, front view"],["open-front-cutout.webp","Open front showing the double-breasted cut"],["back-cutout.webp","Back belt and rear silhouette"],["collar-cutout.webp","Collar and cashmere texture detail"],["movement-cutout.webp","Overcoat drape in movement"],["fabric-detail.webp","Brown Storm System cashmere fabric detail"]];
+    const photos = isLamb ? lamb.photos : [["front.webp","Brown cashmere overcoat, front view"],["open-front.webp","Open front showing the double-breasted cut"],["back.webp","Back belt and rear silhouette"],["collar.webp","Collar and cashmere texture detail"],["movement.webp","Overcoat drape in movement"],["fabric-detail.webp","Brown Storm System cashmere fabric detail"]];
     const base = isLamb ? lamb.base : '/assets/outerwear/';
     let current = 0;
     const stage = gallery.querySelector('[data-overcoat-stage]');
