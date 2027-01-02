@@ -13,6 +13,11 @@
     const stage = page?.querySelector('.suit-gallery-stage,.outerwear-gallery-stage');
     const image = stage?.querySelector('img');
     if (!image) return;
+    // Vector icons survive mobile text cleanup and do not depend on font glyphs.
+    stage.querySelectorAll('.product-gallery-arrow,.outerwear-prev,.outerwear-next').forEach(button => {
+      const previous = button.matches('.product-gallery-prev,.outerwear-prev');
+      button.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="' + (previous ? 'M19 12H5m6-6-6 6 6 6' : 'M5 12h14m-6-6 6 6-6 6') + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    });
     const gallery = stage.parentElement;
     const thumbs = gallery.querySelector('.suit-gallery-thumbnails,.outerwear-thumbnails');
     const photos = [...(thumbs?.querySelectorAll('button') || [])];

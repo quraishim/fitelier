@@ -214,3 +214,12 @@ html body #main > :is(.suit-product-page,.outerwear-product-page) :is(.suit-gall
 html body #main > :is(.suit-product-page,.outerwear-product-page) :is(.suit-gallery,.outerwear-gallery) img[src$="/assets/shirts/powder-blue-bengal-stripe-collar-matched.webp"],html body .product-photo-dialog img[src$="/assets/shirts/powder-blue-bengal-stripe-collar-matched.webp"]{mask-image:url('/assets/product-photo-standard/shirt-powder-blue-bengal-stripe-collar.png')!important;-webkit-mask-image:url('/assets/product-photo-standard/shirt-powder-blue-bengal-stripe-collar.png')!important;mask-mode:luminance;mask-size:contain;-webkit-mask-size:contain;mask-position:center;-webkit-mask-position:center;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat}
 html body #main > :is(.suit-product-page,.outerwear-product-page) :is(.suit-gallery,.outerwear-gallery) img[src$="/assets/shirts/powder-blue-bengal-stripe-collar-matched.webp"]{transform:translate(0.000%,0.000%) scale(1.0000)!important;transform-origin:center!important}
 html body #main > :is(.suit-product-page,.outerwear-product-page) :is(.suit-gallery,.outerwear-gallery) :is(.suit-gallery-stage,.outerwear-gallery-stage) > img[src*="fabric"],html body #main > :is(.suit-product-page,.outerwear-product-page) :is(.suit-gallery,.outerwear-gallery) :is(.suit-gallery-stage,.outerwear-gallery-stage) > img[src*="swatch"]{object-fit:cover!important}
+
+/* Keep gallery navigation legible on touch layouts and independent of text fonts. */
+html body #main :is(.suit-gallery-stage,.outerwear-gallery-stage) > :is(.product-gallery-arrow,.outerwear-prev,.outerwear-next){
+ display:grid!important;place-items:center;padding:0;color:#302d29!important;
+ min-width:44px;min-height:44px;z-index:4;
+}
+html body #main :is(.product-gallery-arrow,.outerwear-prev,.outerwear-next) > svg{
+ display:block!important;width:24px;height:24px;pointer-events:none;
+}
